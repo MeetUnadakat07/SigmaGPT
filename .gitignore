@@ -1,0 +1,392 @@
+
+############################################################
+# MERN STACK PROJECT - ROOT GITIGNORE
+# Covers frontend (React/Vite/Next.js) and backend (Node/Express)
+############################################################
+
+
+############################################################
+# 1. ENVIRONMENT VARIABLES & SECRETS
+############################################################
+
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+**/.env
+**/.env.*
+**/.env.local
+**/.env.development
+**/.env.production
+**/.env.test
+**/.env.staging
+
+# Certificates, private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+
+# Cloud and service credentials
+credentials.json
+service-account*.json
+secrets.json
+secrets.yaml
+secrets.yml
+firebase-adminsdk*.json
+google-services.json
+GoogleService-Info.plist
+
+# SSH keys
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+known_hosts
+
+
+############################################################
+# 2. NODE.JS & NPM
+############################################################
+
+node_modules/
+**/node_modules/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+.npm/
+.npmrc.local
+.pnpm-store/
+
+# Package manager temporary files
+.npm-cache/
+.yarn-integrity
+
+# Do not ignore package lock files!
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+
+############################################################
+# 3. FRONTEND - REACT / VITE / NEXT.JS
+############################################################
+
+# React build output
+/frontend/build/
+/frontend/dist/
+/frontend/out/
+
+# Vite
+/frontend/.vite/
+/frontend/vite.config.*.timestamp-*
+
+# Next.js
+/frontend/.next/
+/frontend/.next-cache/
+/frontend/out/
+
+# Gatsby
+/frontend/.cache/
+/frontend/public/page-data/
+
+# Angular (if used)
+/frontend/.angular/
+
+# Vue (if used)
+/frontend/.nuxt/
+/frontend/.output/
+
+# Frontend coverage
+/frontend/coverage/
+
+# Storybook
+/frontend/storybook-static/
+
+# Frontend temporary files
+/frontend/.temp/
+/frontend/.tmp/
+
+
+############################################################
+# 4. BACKEND - NODE.JS / EXPRESS
+############################################################
+
+# Build output
+/backend/dist/
+/backend/build/
+/backend/out/
+
+# Runtime data
+/backend/pids/
+/backend/*.pid
+/backend/*.seed
+/backend/*.pid.lock
+
+# Logs
+/backend/logs/
+/backend/log/
+/backend/*.log
+
+# Temporary files
+/backend/tmp/
+/backend/temp/
+/backend/.tmp/
+/backend/.temp/
+
+# Local uploads and user-generated content
+/backend/uploads/
+/backend/storage/
+/backend/public/uploads/
+/backend/user_uploads/
+
+# Local database files
+/backend/data/
+/backend/database/
+/backend/db/
+/backend/*.sqlite
+/backend/*.sqlite3
+/backend/*.db
+
+# Runtime process files
+/backend/dump.rdb
+
+
+############################################################
+# 5. LOGS & DEBUGGING
+############################################################
+
+*.log
+logs/
+log/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+debug.log*
+error.log*
+
+# Crash reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+*.stackdump
+
+# Process files
+*.pid
+*.pid.lock
+
+
+############################################################
+# 6. BUILD OUTPUT & GENERATED FILES
+############################################################
+
+dist/
+build/
+out/
+release/
+target/
+
+# Compiled files
+*.tsbuildinfo
+
+# Source maps (optional: remove this rule if you publish maps)
+*.map
+
+# Generated declarations
+*.d.ts.map
+
+
+############################################################
+# 7. TESTING & COVERAGE
+############################################################
+
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+playwright-report/
+playwright/.cache/
+cypress/videos/
+cypress/screenshots/
+
+# Jest
+jest-cache/
+
+
+############################################################
+# 8. CACHES & TEMPORARY FILES
+############################################################
+
+.cache/
+.parcel-cache/
+.turbo/
+.eslintcache
+.stylelintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.swc/
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+
+# Python cache (if scripts are used)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+
+############################################################
+# 9. IDEs & CODE EDITORS
+############################################################
+
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains IDEs
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+
+# Emacs
+*~
+\#*\#
+
+
+############################################################
+# 10. OPERATING SYSTEM FILES
+############################################################
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+
+############################################################
+# 11. DOCKER & LOCAL DEVELOPMENT
+############################################################
+
+# Local Docker overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Local container volumes
+.docker-data/
+docker-data/
+
+# Local development configuration
+*.local.json
+*.local.yaml
+*.local.yml
+
+
+############################################################
+# 12. DEPLOYMENT & CLOUD
+############################################################
+
+# Vercel
+.vercel/
+
+# Netlify
+.netlify/
+
+# Serverless
+.serverless/
+
+# Firebase
+.firebase/
+
+# AWS
+.aws-sam/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Deployment artifacts
+deployment.zip
+deploy.zip
+
+
+############################################################
+# 13. DATABASE & BACKUP FILES
+############################################################
+
+*.dump
+*.bak
+*.backup
+*.sql.gz
+*.archive
+
+# MongoDB local database storage
+mongodb-data/
+mongo-data/
+data/db/
+
+
+############################################################
+# 14. GENERATED DOCUMENTATION & REPORTS
+############################################################
+
+/docs/generated/
+/reports/
+*.htmlcov
+
+
+############################################################
+# 15. SECURITY & SCANNING OUTPUT
+############################################################
+
+*.sarif
+.nuclei/
+.semgrep/
+
+
+############################################################
+# END OF MERN STACK GITIGNORE
+############################################################
