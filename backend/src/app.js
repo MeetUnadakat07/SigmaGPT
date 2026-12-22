@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import healthCheckRouter from "./routes/healthCheck.routes.js";
 
 const app = express();
 
@@ -16,5 +17,9 @@ app.use(
         limit: "16kb",
     })
 );
+
+// TODO: Add the routes to healthcheck, chatRouter, threadRouter
+
+app.use("/api/v1/healthcheck", healthCheckRouter);
 
 export default app;
