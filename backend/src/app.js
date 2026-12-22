@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 import healthCheckRouter from "./routes/healthCheck.routes.js";
-import threadRouter from "./routes/thread.routes.js"
+import threadRouter from "./routes/thread.routes.js";
+import chatRouter from "./routes/chat.routes.js";
 
 const app = express();
 
@@ -19,9 +20,8 @@ app.use(
     })
 );
 
-// TODO: Add the routes to  chatRouter
-
 app.use("/api/v1/healthcheck", healthCheckRouter);
-app.use("/api/v1/thread", threadRouter)
+app.use("/api/v1/thread", threadRouter);
+app.use("/api/v1/chat", chatRouter);
 
 export default app;
