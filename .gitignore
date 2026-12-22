@@ -1,0 +1,139 @@
+
+# ==========================================
+# ENVIRONMENT VARIABLES (NEVER PUSH TO GITHUB)
+# ==========================================
+
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example environment files
+!.env.example
+!**/.env.example
+
+
+# ==========================================
+# NODE.JS / NPM / YARN / PNPM
+# ==========================================
+
+node_modules/
+**/node_modules/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+.npm/
+.pnpm-store/
+
+
+# ==========================================
+# BUILD OUTPUTS
+# ==========================================
+
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+coverage/
+*.tsbuildinfo
+
+
+# ==========================================
+# REACT / VITE
+# ==========================================
+
+.vite/
+.cache/
+.parcel-cache/
+.eslintcache
+
+
+# ==========================================
+# LOGS
+# ==========================================
+
+logs/
+*.log
+*.log.*
+debug.log*
+error.log*
+*.pid
+*.seed
+
+
+# ==========================================
+# DATABASE / LOCAL DATA
+# ==========================================
+
+*.sqlite
+*.sqlite3
+*.db
+
+
+# ==========================================
+# IDE / EDITOR FILES
+# ==========================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.iml
+
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+
+# ==========================================
+# TESTING / COVERAGE
+# ==========================================
+
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+
+
+# ==========================================
+# DEPLOYMENT / CLOUD
+# ==========================================
+
+.vercel/
+.netlify/
+.serverless/
+
+
+# ==========================================
+# MISCELLANEOUS
+# ==========================================
+
+*.orig
+*.rej
