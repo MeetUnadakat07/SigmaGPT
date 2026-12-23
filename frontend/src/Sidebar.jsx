@@ -142,7 +142,7 @@ function Sidebar({ isOpen, onClose }) {
                 </ul>
 
                 <p className="mx-3 border-t border-line py-4 text-center text-sm text-muted">
-                    By ApnaCollege &hearts;
+                    Created by Meet &hearts;
                 </p>
             </section>
         </>
