@@ -3,6 +3,7 @@ import "./App.css";
 import Sidebar from "./Sidebar.jsx";
 import { v1 as uuidv1 } from "uuid";
 import { MyContext } from "./MyContext.jsx";
+import ChatWindow from "./ChatWindow.jsx";
 
 function App() {
     const [prompt, setPrompt] = useState("");
@@ -35,6 +36,7 @@ function App() {
                     isOpen={isSidebarOpen}
                     onClose={() => setIsSidebarOpen(false)}
                 />
+                <ChatWindow onMenuClick={() => setIsSidebarOpen(true)} />
             </MyContext.Provider>
         </div>
     );
