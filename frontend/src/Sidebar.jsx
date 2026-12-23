@@ -129,9 +129,9 @@ function Sidebar({ isOpen, onClose }) {
                             </span>
                             <button
                                 aria-label="Delete chat"
-                                className="text-muted hover:text-red-400 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+                                className="shrink-0 text-red-200 opacity-0 hover:text-red-400 md:opacity-100 md:group-hover:opacity-100 md:focus-visible:opacity-100"
                                 onClick={(e) => {
-                                    e.stopPropagation(); //stop event bubbling
+                                    e.stopPropagation();
                                     deleteThread(thread.threadId);
                                 }}
                             >
