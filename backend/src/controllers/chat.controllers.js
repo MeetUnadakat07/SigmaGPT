@@ -5,6 +5,11 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { getOpenAIResponse } from "../utils/openai.js";
 
 const sendMessage = asyncHandler(async (req, res) => {
+    const controller = new AbortController();
+    res.on("close", () => {
+        if (!res.writableFinished) controller.abort();
+    });
+
     const { threadId, message } = req.body || {};
 
     if (!threadId || !message) {
@@ -23,7 +28,14 @@ const sendMessage = asyncHandler(async (req, res) => {
         role,
         content,
     }));
-    const reply = await getOpenAIResponse(history);
+
+    let reply;
+    try {
+        reply = await getOpenAIResponse(history, controller.signal);
+    } catch (err) {
+        if (controller.signal.aborted) return; // user pressed stop
+        throw err;
+    }
 
     thread.messages.push({ role: "assistant", content: reply });
     await thread.save();

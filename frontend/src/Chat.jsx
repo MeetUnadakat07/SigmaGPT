@@ -1,15 +1,9 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { MyContext } from "./MyContext";
-import ReactMarkdown from "react-markdown";
-import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
-
-const markdown =
-    "porse porse-invert max-w-none break-words porse-pre:bg-transparent porse-pre:p-0 [&_pre_code]:rounded-xl";
+import MarkdownMessage from "./MarkdownMessage";
 
 function Chat() {
-    const { newChat, prevChats, reply } = useContext(MyContext);
-    const [latestReply, setLatestReply] = useState(null);
+    const { newChat, prevChats, reply, latestReply, setLatestReply } = useContext(MyContext);
 
     useEffect(() => {
         if (reply == null) {
@@ -38,65 +32,29 @@ function Chat() {
         <>
             {newChat && (
                 <div className="mt-[20vh] flex flex-col items-center gap-4 px-4 text-center">
-                    <span
-                        aria-hidden="true"
-                        className="text-7xl font-bold leading-none text-sigma"
-                    >
+                    <span aria-hidden="true" className="text-7xl font-bold leading-none text-sigma">
                         Σ
                     </span>
-                    <h1 className="text-3xl font-semibold">
-                        Start a New Chat!
-                    </h1>
+                    <h1 className="text-3xl font-semibold">Start a New Chat!</h1>
                 </div>
             )}
             <div className="min-h-0 w-full flex-1 overflow-y-auto">
                 <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
-                    {prevChats?.slice(0, -1).map((chat, idx) => (
-                        <div
-                            className={
-                                chat.role === "user"
-                                    ? "flex justify-end"
-                                    : markdown
-                            }
-                            key={idx}
-                        >
-                            {chat.role === "user" ? (
+                    {prevChats?.slice(0, -1).map((chat, idx) =>
+                        chat.role === "user" ? (
+                            <div className="flex justify-end" key={idx}>
                                 <p className="max-w-[80%] whitespace-pre-wrap wrap-break-word rounded-2xl rounded-br-md bg-surface px-4 py-2.5">
                                     {chat.content}
                                 </p>
-                            ) : (
-                                <ReactMarkdown
-                                    rehypePlugins={[rehypeHighlight]}
-                                >
-                                    {chat.content}
-                                </ReactMarkdown>
-                            )}
-                        </div>
-                    ))}
+                            </div>
+                        ) : (
+                            <MarkdownMessage key={idx} content={chat.content} />
+                        )
+                    )}
 
+                    {/* Newest reply: typing effect if fresh, full text if loaded from history */}
                     {prevChats.length > 0 && (
-                        <>
-                            {latestReply === null ? (
-                                <div className={markdown} key={"non-typing"}>
-                                    <ReactMarkdown
-                                        rehypePlugins={[rehypeHighlight]}
-                                    >
-                                        {
-                                            prevChats[prevChats.length - 1]
-                                                .content
-                                        }
-                                    </ReactMarkdown>
-                                </div>
-                            ) : (
-                                <div className={markdown} key={"typing"}>
-                                    <ReactMarkdown
-                                        rehypePlugins={[rehypeHighlight]}
-                                    >
-                                        {latestReply}
-                                    </ReactMarkdown>
-                                </div>
-                            )}
-                        </>
+                        <MarkdownMessage content={latestReply ?? prevChats[prevChats.length - 1].content} />
                     )}
                 </div>
             </div>
