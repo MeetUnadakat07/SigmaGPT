@@ -13,6 +13,7 @@ function App() {
     const [newChat, setNewChat] = useState(true);
     const [allThreads, setAllThreads] = useState([]);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [latestReply, setLatestReply] = useState(null);
 
     const providerValues = {
         prompt,
@@ -27,6 +28,8 @@ function App() {
         setPrevChats,
         allThreads,
         setAllThreads,
+        latestReply,
+        setLatestReply,
     };
 
     return (
